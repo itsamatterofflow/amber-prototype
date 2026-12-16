@@ -1,0 +1,79 @@
+/* Design tokens for Amber.
+ * Colors and type: Figma variables from the Amber UI file (styles page 151:24061), names kept.
+ * Figma uses SF Pro and New York. The web uses the system stack, which is SF Pro on Apple
+ * devices, and a serif stack that is New York on Apple devices and Georgia elsewhere. */
+:root {
+  /* background/* */
+  --bg-primary: #fbfaf8;
+  --bg-secondary: #e4e0d3; /* borders */
+  --bg-tertiary: #e9e6dc; /* selected, disabled */
+  --bg-quaternary: #f4f3ed; /* menus, navigation */
+  --bg-quinary: #faf9f6;
+  --bg-white: #ffffff;
+  --brand-primary: #362f15;
+  --brand-secondary: #dbd6c2;
+  --brand-tertiary: #edeae1;
+  --ultrathick: #f4f3edd6;
+  /* text/* */
+  --text-primary: #443f2d;
+  --text-secondary: #888064; /* 3.8:1, large text and icons only */
+  --text-secondary-aa: #665e46; /* local addition: 4.5:1+ on every light surface, small secondary text */
+  --text-tertiary: #b8ae8d;
+  /* brand accents sampled from the gem logo */
+  --amber-500: #ffa000;
+  --amber-600: #f07c00;
+  --danger: #b03a12;
+
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'New York', ui-serif, 'Iowan Old Style', Charter, Georgia, serif;
+
+  /* type scale: Figma name, size / line height */
+  --text-large-title: 700 26px/32px var(--font-ui);
+  --text-title1: 700 22px/26px var(--font-ui);
+  --text-headline: 700 13px/16px var(--font-ui);
+  --text-body: 400 13px/16px var(--font-ui);
+  --text-body-em: 590 13px/16px var(--font-ui);
+  --text-callout: 400 12px/15px var(--font-ui);
+  --text-sub-em: 590 11px/14px var(--font-ui);
+  --text-editor: 400 17px/28px var(--font-serif);
+
+  /* space: Figma names */
+  --xxxxs: 4px;
+  --xs: 6px;
+  --xxs: 8px;
+  --md: 12px;
+  --lg: 16px;
+  --xl: 20px;
+  --xxl: 24px;
+  --xxxl: 32px;
+  --xxxxl: 64px;
+
+  --r-control: 6px;
+  --r-card: 8px;
+  --r-panel: 10px;
+  --r-window: 12px;
+
+  --shadow: 0 0 3px #0000008c, 0 8px 40px #00000040; /* Shadows - Light/Secondary */
+  --shadow-sm: 0 1px 2px #0000001f, 0 4px 14px #00000014;
+  --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--amber-600);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='dark'] {
+  --bg-primary: #1d1b15;
+  --bg-secondary: #3e3b2f;
+  --bg-tertiary: #070603;
+  --bg-quaternary: #0e0c05;
+  --bg-quinary: #242219;
+  --bg-white: #2c2a24;
+  --brand-primary: #febc2e;
+  --brand-secondary: #2c2a24;
+  --brand-tertiary: #211f15;
+  --ultrathick: #070603d6;
+  --text-primary: #cac5bf;
+  --text-secondary: #948e7a;
+  --text-secondary-aa: #948e7a;
+  --text-tertiary: #5b5232;
+  --danger: #f39a7f;
+  --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px #febc2e;
+}

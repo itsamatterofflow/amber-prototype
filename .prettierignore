@@ -1,0 +1,6 @@
+dist
+node_modules
+.figma-cache
+design-reference
+package-lock.json
+IMPLEMENTATION_PLAN.md

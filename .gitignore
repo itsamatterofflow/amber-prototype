@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.figma-cache/
+.fig-cache/
+*.fig
+.DS_Store
+design-reference/

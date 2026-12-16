@@ -1,0 +1,37 @@
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { MotionConfig } from 'motion/react';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
+import DemoPanel from './components/DemoPanel.jsx';
+
+const Welcome = lazy(() => import('./pages/Welcome.jsx'));
+const Workspace = lazy(() => import('./pages/Workspace.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+const ComponentGallery = import.meta.env.DEV
+  ? lazy(() => import('./pages/ComponentGallery.jsx'))
+  : null;
+
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter basename={basename}>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <ErrorBoundary>
+          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+            <Routes>
+              <Route path="/" element={<Welcome />} />
+              <Route path="/write" element={<Workspace />} />
+              {ComponentGallery && <Route path="/components" element={<ComponentGallery />} />}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+        <DemoPanel />
+      </BrowserRouter>
+    </MotionConfig>
+  );
+}
