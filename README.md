@@ -37,7 +37,7 @@ npm run build      # also writes dist/404.html for client routing
 ```bash
 node scripts/qa/flow.mjs http://localhost:5173 qa-shots   # click-through, one screenshot per step
 node scripts/qa/a11y.mjs http://localhost:5173            # axe, light and dark
-node scripts/qa/shoot.mjs http://localhost:5173 out novel light /write@1440x900
+node scripts/qa/shoot.mjs http://localhost:5173 out novel light /@1440x900
 ```
 
 ## Stack

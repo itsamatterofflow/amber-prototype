@@ -27,7 +27,7 @@ export default function DemoPanel() {
               type="button"
               onClick={() => {
                 save(s.build());
-                nav(id === 'fresh' ? '/' : '/write');
+                nav(id === 'fresh' ? '/workspaces' : '/');
               }}
             >
               {s.label}

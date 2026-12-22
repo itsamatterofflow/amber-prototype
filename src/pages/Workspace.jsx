@@ -27,7 +27,7 @@ const midUp = () => window.matchMedia('(min-width: 760px)').matches;
 export default function Workspace() {
   const [data, update] = useStore();
   const ws = data.workspaces.find((w) => w.id === data.currentId);
-  if (!ws) return <Navigate to="/" replace />;
+  if (!ws) return <Navigate to="/workspaces" replace />;
   return <WorkspaceView key={ws.id} ws={ws} update={update} />;
 }
 
@@ -246,7 +246,7 @@ function WorkspaceView({ ws, update }) {
       {/* Sidebar */}
       <aside className="ws__side" aria-label="Sections" hidden={!leftOpen}>
         <div className="ws__side-top">
-          <Link to="/" className="ws__home">
+          <Link to="/workspaces" className="ws__home">
             <Icon name="back" size={14} /> Workspaces
           </Link>
           <TabItem

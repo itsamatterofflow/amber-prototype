@@ -15,9 +15,6 @@ if (import.meta.env.DEV) {
 // First visit: open straight into a full demo workspace instead of an empty welcome screen.
 if (!hasSaved()) {
   save(states.demo.build());
-  const base = import.meta.env.BASE_URL;
-  if (location.pathname === base || location.pathname === base.replace(/\/$/, ''))
-    history.replaceState(null, '', `${base}write`);
 }
 
 createRoot(document.getElementById('root')).render(

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { MotionConfig } from 'motion/react';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import DemoPanel from './components/DemoPanel.jsx';
@@ -23,8 +23,9 @@ export default function App() {
         <ErrorBoundary>
           <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
             <Routes>
-              <Route path="/" element={<Welcome />} />
-              <Route path="/write" element={<Workspace />} />
+              <Route path="/" element={<Workspace />} />
+              <Route path="/workspaces" element={<Welcome />} />
+              <Route path="/write" element={<Navigate to="/" replace />} />
               {ComponentGallery && <Route path="/components" element={<ComponentGallery />} />}
               <Route path="*" element={<NotFound />} />
             </Routes>

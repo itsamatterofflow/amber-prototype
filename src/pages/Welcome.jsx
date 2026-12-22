@@ -19,7 +19,7 @@ export default function Welcome() {
   }, []);
   const open = (id) => {
     update((d) => (d.currentId = id));
-    nav('/write');
+    nav('/');
   };
   const create = () => {
     const w = newWorkspace();
@@ -27,7 +27,7 @@ export default function Welcome() {
       d.workspaces.unshift(w);
       d.currentId = w.id;
     });
-    nav('/write');
+    nav('/');
   };
   return (
     <main id="main" className="welcome">

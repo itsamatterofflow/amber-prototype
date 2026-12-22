@@ -22,7 +22,7 @@ const btn = (name) => p.getByRole('button', { name, exact: true });
 // 1. First visit: welcome, create, template, context
 await p.goto(base + '/');
 await p.evaluate(() => window.__app.seed('fresh'));
-await p.goto(base + '/');
+await p.goto(base + '/workspaces');
 await shot('welcome-empty');
 await btn('Create a New Workspace').click();
 await p.getByText('Tell Amber what you').waitFor();
@@ -39,7 +39,7 @@ await shot('editor-first-line');
 
 // 2. Novel in progress
 await p.evaluate(() => window.__app.seed('novel'));
-await p.goto(base + '/');
+await p.goto(base + '/workspaces');
 await p.getByRole('button', { name: /Another World/ }).waitFor();
 await shot('welcome-recents');
 await p.getByRole('button', { name: /Another World/ }).click();
@@ -116,19 +116,19 @@ await btn('Save Source').click();
 await shot('source-errors');
 // Dark + mobile
 await p.evaluate(() => window.__app.seed('notes'));
-await p.goto(base + '/write');
+await p.goto(base + '/');
 await p.evaluate(() => {
   const d = window.__app.load();
   d.theme = 'dark';
   localStorage.setItem('amber:v1', JSON.stringify(d));
 });
-await p.goto(base + '/write');
+await p.goto(base + '/');
 await shot('dark');
 for (const w of [768, 375]) {
   const m = await b.newPage({ viewport: { width: w, height: w === 375 ? 812 : 1024 } });
   await m.goto(base + '/');
   await m.evaluate(() => window.__app.seed('novel'));
-  await m.goto(base + '/write');
+  await m.goto(base + '/');
   await m.waitForTimeout(400);
   await m.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-editor-${w}.png` });
   const over = await m.evaluate(() => document.documentElement.scrollWidth - innerWidth);

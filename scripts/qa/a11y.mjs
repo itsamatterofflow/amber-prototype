@@ -31,9 +31,9 @@ for (const theme of ['light', 'dark']) {
     d.theme = t;
     localStorage.setItem('amber:v1', JSON.stringify(d));
   }, theme);
-  await p.goto(base + '/');
+  await p.goto(base + '/workspaces');
   await scan(`${theme} welcome`);
-  await p.goto(base + '/write');
+  await p.goto(base + '/');
   await p.locator('[data-i="0"]').waitFor();
   await scan(`${theme} editor + notes`);
   await p.locator('[data-i="1"]').hover();
@@ -55,7 +55,7 @@ for (const theme of ['light', 'dark']) {
   await scan(`${theme} amber tab + stats`);
 }
 await p.evaluate(() => window.__app.seed('fresh'));
-await p.goto(base + '/');
+await p.goto(base + '/workspaces');
 await btn('Create a New Workspace').click();
 await scan('setup card');
 console.log(results.length ? '\n' + results.join('\n') : '\nno issues');
