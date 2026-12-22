@@ -14,6 +14,14 @@ export function load() {
   }
 }
 
+export function hasSaved() {
+  try {
+    return localStorage.getItem(KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function save(data) {
   try {
     localStorage.setItem(KEY, JSON.stringify(data));

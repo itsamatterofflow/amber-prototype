@@ -8,8 +8,12 @@ into a web app so people can try them in a browser.
 
 ## Try this
 
+A first visit opens straight into **Another World**, a demo novel with 8 chapters, notes and
+sources. Use the Demo button (bottom left) to switch to other states, including a first visit
+with no workspaces.
+
 1. **Create a New Workspace**, pick **Fiction Novel**, edit the starter prompt and save it.
-2. Open **Another World** (Demo button, bottom left, "Novel in progress").
+2. Open **Another World** (Demo button, bottom left, "Full demo workspace").
 3. Hover a paragraph and click **¶** for Ask a Question, Edit and Author, or Write with Voice.
 4. Type `Replace instances of Kat to Kate`, then **Undo**.
 5. Press **Ctrl K** (or Cmd K) and ask about restaurants or character names.
