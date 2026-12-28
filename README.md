@@ -6,6 +6,8 @@ into a web app so people can try them in a browser.
 
 **Live:** https://itsamatterofflow.github.io/amber-prototype/
 
+**Landing page:** https://itsamatterofflow.github.io/amber-prototype/landing-page/
+
 ## Try this
 
 A first visit opens straight into **Another World**, a demo novel with 8 chapters, notes and
@@ -27,16 +29,27 @@ The AI is faked: answers are canned and there is no network call. Type `fail` to
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # also writes dist/404.html for client routing
+npm run build      # also writes 404.html and landing-page/index.html (scripts/pages.mjs)
 ```
 
 `/components` (dev only) shows every component in its Figma states.
+
+## Landing page
+
+`/landing-page` is the marketing page (`src/pages/Landing.jsx`). The Amber window in the hero works:
+it reuses the prototype's Ask bar, menus, notes and recording bar on an in-memory novel
+(`src/pages/landing/useNovel.js`), so it never changes the demo workspace. The last line a visitor
+types shows up in every scene below it.
+
+Before launch, swap the example writers, prices, trial terms and email address, and set `APP_STORE`
+in `Landing.jsx` to Amber's own App Store link.
 
 ## QA
 
 ```bash
 node scripts/qa/flow.mjs http://localhost:5173 qa-shots   # click-through, one screenshot per step
 node scripts/qa/a11y.mjs http://localhost:5173            # axe, light and dark
+node scripts/qa/landing.mjs http://localhost:5173 qa-shots    # landing page: flow, axe, 5 widths
 node scripts/qa/shoot.mjs http://localhost:5173 out novel light /@1440x900
 ```
 

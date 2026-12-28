@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { MotionConfig } from 'motion/react';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import DemoPanel from './components/DemoPanel.jsx';
 
+const Landing = lazy(() => import('./pages/Landing.jsx'));
 const Welcome = lazy(() => import('./pages/Welcome.jsx'));
 const Workspace = lazy(() => import('./pages/Workspace.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
@@ -24,6 +25,7 @@ export default function App() {
           <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
             <Routes>
               <Route path="/" element={<Workspace />} />
+              <Route path="/landing-page" element={<Landing />} />
               <Route path="/workspaces" element={<Welcome />} />
               <Route path="/write" element={<Navigate to="/" replace />} />
               {ComponentGallery && <Route path="/components" element={<ComponentGallery />} />}
@@ -31,8 +33,13 @@ export default function App() {
             </Routes>
           </Suspense>
         </ErrorBoundary>
-        <DemoPanel />
+        <DemoControls />
       </BrowserRouter>
     </MotionConfig>
   );
+}
+
+// The Demo button belongs to the prototype, not the marketing page.
+function DemoControls() {
+  return /^\/landing-page\/?$/.test(useLocation().pathname) ? null : <DemoPanel />;
 }
