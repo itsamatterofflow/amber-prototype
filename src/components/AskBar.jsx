@@ -2,6 +2,8 @@
 // One bar for questions (search icon) and commands on text (sparkle icon).
 // Props: mode ('question'|'command'), attached (label of selected text or paragraph), paras, target,
 //        onApply(result) for commands, onInsert(text), onClose.
+// Optional: hint (footer text), onAsk(question) and onCommand(text, paras, target) to answer from
+//        somewhere other than the demo AI. The landing page hero uses these.
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import Icon from './Icon.jsx';
@@ -16,6 +18,9 @@ export default function AskBar({
   onApply,
   onInsert,
   onClose,
+  hint,
+  onAsk = ask,
+  onCommand = command,
 }) {
   const [value, setValue] = useState('');
   const [state, setState] = useState('idle'); // idle | loading | answer | error
@@ -29,7 +34,7 @@ export default function AskBar({
     if (!value.trim() || state === 'loading') return;
     setState('loading');
     try {
-      const r = mode === 'question' ? await ask(value) : await command(value, paras, target);
+      const r = mode === 'question' ? await onAsk(value) : await onCommand(value, paras, target);
       if (r.kind === 'replace') onApply(r);
       setResult(r);
       setState('answer');
@@ -184,9 +189,10 @@ export default function AskBar({
       {state !== 'answer' && (
         <div className="ask__foot ask__foot--hint">
           <span>
-            {mode === 'command'
-              ? 'Try \u201cReplace instances of Kat to Kate\u201d'
-              : 'Try asking about restaurants or character names'}
+            {hint ||
+              (mode === 'command'
+                ? 'Try \u201cReplace instances of Kat to Kate\u201d'
+                : 'Try asking about restaurants or character names')}
           </span>
           <Button
             icon="return"

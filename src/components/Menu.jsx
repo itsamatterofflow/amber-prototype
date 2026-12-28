@@ -22,6 +22,14 @@ export default function Menu({ items, onClose, label, style, className = '' }) {
       if (prev && document.contains(prev)) prev.focus?.();
     };
   }, []);
+  // A fixed menu would drift away from its button, so it closes when anything scrolls.
+  const fixed = className.includes('menu--fixed');
+  useEffect(() => {
+    if (!fixed) return;
+    const off = () => close.current();
+    window.addEventListener('scroll', off, { capture: true, passive: true });
+    return () => window.removeEventListener('scroll', off, { capture: true });
+  }, [fixed]);
   const key = (e) => {
     const all = [...ref.current.querySelectorAll('[role=menuitem]')];
     const i = all.indexOf(document.activeElement);
